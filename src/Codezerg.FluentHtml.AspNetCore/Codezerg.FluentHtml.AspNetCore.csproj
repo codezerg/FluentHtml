@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PackageId>Codezerg.FluentHtml.AspNetCore</PackageId>
+    <Description>Return Codezerg.FluentHtml pages straight from ASP.NET Core endpoints, and read and set htmx headers. Works with Native AOT and one-file apps (dotnet run app.cs).</Description>
+    <PackageTags>html;htmx;aspnetcore;minimal-api;view-engine;server-side-rendering;hypermedia;razor-alternative</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Codezerg.FluentHtml.Tests" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Codezerg.FluentHtml\Codezerg.FluentHtml.csproj" />
+  </ItemGroup>
+
+</Project>

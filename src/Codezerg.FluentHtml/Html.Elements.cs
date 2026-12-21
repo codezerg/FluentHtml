@@ -1,0 +1,240 @@
+// Generated once from a list of HTML elements; edit by hand from now on.
+using System.Collections.Generic;
+
+namespace Codezerg.FluentHtml;
+
+public static partial class Html
+{
+    // Document
+    public static HTMLHtmlElement html(params Node[] children) => Build(new HTMLHtmlElement(), children);
+    public static HTMLHtmlElement html(IEnumerable<Node> children) => Build(new HTMLHtmlElement(), children);
+    public static Element head(params Node[] children) => Build(new Element("head"), children);
+    public static Element head(IEnumerable<Node> children) => Build(new Element("head"), children);
+    public static Element body(params Node[] children) => Build(new Element("body"), children);
+    public static Element body(IEnumerable<Node> children) => Build(new Element("body"), children);
+    public static Element title(params Node[] children) => Build(new Element("title"), children);
+    public static Element title(IEnumerable<Node> children) => Build(new Element("title"), children);
+    public static Element @base(params HtmlAttribute[] attributes) => Build(new Element("base"), attributes);
+    public static HTMLLinkElement link(params HtmlAttribute[] attributes) => Build(new HTMLLinkElement(), attributes);
+    public static HTMLMetaElement meta(params HtmlAttribute[] attributes) => Build(new HTMLMetaElement(), attributes);
+    public static Element style(params Node[] children) => Build(new Element("style"), children);
+    public static Element style(IEnumerable<Node> children) => Build(new Element("style"), children);
+    public static HTMLScriptElement script(params Node[] children) => Build(new HTMLScriptElement(), children);
+    public static HTMLScriptElement script(IEnumerable<Node> children) => Build(new HTMLScriptElement(), children);
+    public static Element noscript(params Node[] children) => Build(new Element("noscript"), children);
+    public static Element noscript(IEnumerable<Node> children) => Build(new Element("noscript"), children);
+    public static Element template(params Node[] children) => Build(new Element("template"), children);
+    public static Element template(IEnumerable<Node> children) => Build(new Element("template"), children);
+    public static Element slot(params Node[] children) => Build(new Element("slot"), children);
+    public static Element slot(IEnumerable<Node> children) => Build(new Element("slot"), children);
+
+    // Sections
+    public static HTMLHeaderElement header(params Node[] children) => Build(new HTMLHeaderElement(), children);
+    public static HTMLHeaderElement header(IEnumerable<Node> children) => Build(new HTMLHeaderElement(), children);
+    public static HTMLNavElement nav(params Node[] children) => Build(new HTMLNavElement(), children);
+    public static HTMLNavElement nav(IEnumerable<Node> children) => Build(new HTMLNavElement(), children);
+    public static Element main(params Node[] children) => Build(new Element("main"), children);
+    public static Element main(IEnumerable<Node> children) => Build(new Element("main"), children);
+    public static HTMLSectionElement section(params Node[] children) => Build(new HTMLSectionElement(), children);
+    public static HTMLSectionElement section(IEnumerable<Node> children) => Build(new HTMLSectionElement(), children);
+    public static HTMLArticleElement article(params Node[] children) => Build(new HTMLArticleElement(), children);
+    public static HTMLArticleElement article(IEnumerable<Node> children) => Build(new HTMLArticleElement(), children);
+    public static HTMLAsideElement aside(params Node[] children) => Build(new HTMLAsideElement(), children);
+    public static HTMLAsideElement aside(IEnumerable<Node> children) => Build(new HTMLAsideElement(), children);
+    public static HTMLFooterElement footer(params Node[] children) => Build(new HTMLFooterElement(), children);
+    public static HTMLFooterElement footer(IEnumerable<Node> children) => Build(new HTMLFooterElement(), children);
+    public static HTMLAddressElement address(params Node[] children) => Build(new HTMLAddressElement(), children);
+    public static HTMLAddressElement address(IEnumerable<Node> children) => Build(new HTMLAddressElement(), children);
+    public static Element hgroup(params Node[] children) => Build(new Element("hgroup"), children);
+    public static Element hgroup(IEnumerable<Node> children) => Build(new Element("hgroup"), children);
+    public static Element search(params Node[] children) => Build(new Element("search"), children);
+    public static Element search(IEnumerable<Node> children) => Build(new Element("search"), children);
+
+    // Headings
+    public static HTMLHeadingElement h1(params Node[] children) => Build(new HTMLHeadingElement(1), children);
+    public static HTMLHeadingElement h1(IEnumerable<Node> children) => Build(new HTMLHeadingElement(1), children);
+    public static HTMLHeadingElement h2(params Node[] children) => Build(new HTMLHeadingElement(2), children);
+    public static HTMLHeadingElement h2(IEnumerable<Node> children) => Build(new HTMLHeadingElement(2), children);
+    public static HTMLHeadingElement h3(params Node[] children) => Build(new HTMLHeadingElement(3), children);
+    public static HTMLHeadingElement h3(IEnumerable<Node> children) => Build(new HTMLHeadingElement(3), children);
+    public static HTMLHeadingElement h4(params Node[] children) => Build(new HTMLHeadingElement(4), children);
+    public static HTMLHeadingElement h4(IEnumerable<Node> children) => Build(new HTMLHeadingElement(4), children);
+    public static HTMLHeadingElement h5(params Node[] children) => Build(new HTMLHeadingElement(5), children);
+    public static HTMLHeadingElement h5(IEnumerable<Node> children) => Build(new HTMLHeadingElement(5), children);
+    public static HTMLHeadingElement h6(params Node[] children) => Build(new HTMLHeadingElement(6), children);
+    public static HTMLHeadingElement h6(IEnumerable<Node> children) => Build(new HTMLHeadingElement(6), children);
+
+    // Grouping
+    public static HTMLDivElement div(params Node[] children) => Build(new HTMLDivElement(), children);
+    public static HTMLDivElement div(IEnumerable<Node> children) => Build(new HTMLDivElement(), children);
+    public static HTMLParagraphElement p(params Node[] children) => Build(new HTMLParagraphElement(), children);
+    public static HTMLParagraphElement p(IEnumerable<Node> children) => Build(new HTMLParagraphElement(), children);
+    public static Element hr(params HtmlAttribute[] attributes) => Build(new Element("hr"), attributes);
+    public static HTMLPreElement pre(params Node[] children) => Build(new HTMLPreElement(), children);
+    public static HTMLPreElement pre(IEnumerable<Node> children) => Build(new HTMLPreElement(), children);
+    public static HTMLBlockQuoteElement blockquote(params Node[] children) => Build(new HTMLBlockQuoteElement(), children);
+    public static HTMLBlockQuoteElement blockquote(IEnumerable<Node> children) => Build(new HTMLBlockQuoteElement(), children);
+    public static Element ol(params Node[] children) => Build(new Element("ol"), children);
+    public static Element ol(IEnumerable<Node> children) => Build(new Element("ol"), children);
+    public static Element ul(params Node[] children) => Build(new Element("ul"), children);
+    public static Element ul(IEnumerable<Node> children) => Build(new Element("ul"), children);
+    public static Element menu(params Node[] children) => Build(new Element("menu"), children);
+    public static Element menu(IEnumerable<Node> children) => Build(new Element("menu"), children);
+    public static Element li(params Node[] children) => Build(new Element("li"), children);
+    public static Element li(IEnumerable<Node> children) => Build(new Element("li"), children);
+    public static Element dl(params Node[] children) => Build(new Element("dl"), children);
+    public static Element dl(IEnumerable<Node> children) => Build(new Element("dl"), children);
+    public static Element dt(params Node[] children) => Build(new Element("dt"), children);
+    public static Element dt(IEnumerable<Node> children) => Build(new Element("dt"), children);
+    public static Element dd(params Node[] children) => Build(new Element("dd"), children);
+    public static Element dd(IEnumerable<Node> children) => Build(new Element("dd"), children);
+    public static HTMLFigureElement figure(params Node[] children) => Build(new HTMLFigureElement(), children);
+    public static HTMLFigureElement figure(IEnumerable<Node> children) => Build(new HTMLFigureElement(), children);
+    public static HTMLFigCaptionElement figcaption(params Node[] children) => Build(new HTMLFigCaptionElement(), children);
+    public static HTMLFigCaptionElement figcaption(IEnumerable<Node> children) => Build(new HTMLFigCaptionElement(), children);
+
+    // Text
+    public static HTMLAnchorElement a(params Node[] children) => Build(new HTMLAnchorElement(), children);
+    public static HTMLAnchorElement a(IEnumerable<Node> children) => Build(new HTMLAnchorElement(), children);
+    public static HTMLSpanElement span(params Node[] children) => Build(new HTMLSpanElement(), children);
+    public static HTMLSpanElement span(IEnumerable<Node> children) => Build(new HTMLSpanElement(), children);
+    public static HTMLStrongElement strong(params Node[] children) => Build(new HTMLStrongElement(), children);
+    public static HTMLStrongElement strong(IEnumerable<Node> children) => Build(new HTMLStrongElement(), children);
+    public static HTMLEmElement em(params Node[] children) => Build(new HTMLEmElement(), children);
+    public static HTMLEmElement em(IEnumerable<Node> children) => Build(new HTMLEmElement(), children);
+    public static Element b(params Node[] children) => Build(new Element("b"), children);
+    public static Element b(IEnumerable<Node> children) => Build(new Element("b"), children);
+    public static Element i(params Node[] children) => Build(new Element("i"), children);
+    public static Element i(IEnumerable<Node> children) => Build(new Element("i"), children);
+    public static Element u(params Node[] children) => Build(new Element("u"), children);
+    public static Element u(IEnumerable<Node> children) => Build(new Element("u"), children);
+    public static Element s(params Node[] children) => Build(new Element("s"), children);
+    public static Element s(IEnumerable<Node> children) => Build(new Element("s"), children);
+    public static HTMLSmallElement small(params Node[] children) => Build(new HTMLSmallElement(), children);
+    public static HTMLSmallElement small(IEnumerable<Node> children) => Build(new HTMLSmallElement(), children);
+    public static HTMLMarkElement mark(params Node[] children) => Build(new HTMLMarkElement(), children);
+    public static HTMLMarkElement mark(IEnumerable<Node> children) => Build(new HTMLMarkElement(), children);
+    public static Element abbr(params Node[] children) => Build(new Element("abbr"), children);
+    public static Element abbr(IEnumerable<Node> children) => Build(new Element("abbr"), children);
+    public static Element cite(params Node[] children) => Build(new Element("cite"), children);
+    public static Element cite(IEnumerable<Node> children) => Build(new Element("cite"), children);
+    public static Element q(params Node[] children) => Build(new Element("q"), children);
+    public static Element q(IEnumerable<Node> children) => Build(new Element("q"), children);
+    public static Element dfn(params Node[] children) => Build(new Element("dfn"), children);
+    public static Element dfn(IEnumerable<Node> children) => Build(new Element("dfn"), children);
+    public static HTMLCodeElement code(params Node[] children) => Build(new HTMLCodeElement(), children);
+    public static HTMLCodeElement code(IEnumerable<Node> children) => Build(new HTMLCodeElement(), children);
+    public static HTMLKbdElement kbd(params Node[] children) => Build(new HTMLKbdElement(), children);
+    public static HTMLKbdElement kbd(IEnumerable<Node> children) => Build(new HTMLKbdElement(), children);
+    public static HTMLSampElement samp(params Node[] children) => Build(new HTMLSampElement(), children);
+    public static HTMLSampElement samp(IEnumerable<Node> children) => Build(new HTMLSampElement(), children);
+    public static HTMLVarElement @var(params Node[] children) => Build(new HTMLVarElement(), children);
+    public static HTMLVarElement @var(IEnumerable<Node> children) => Build(new HTMLVarElement(), children);
+    public static HTMLSubElement sub(params Node[] children) => Build(new HTMLSubElement(), children);
+    public static HTMLSubElement sub(IEnumerable<Node> children) => Build(new HTMLSubElement(), children);
+    public static HTMLSupElement sup(params Node[] children) => Build(new HTMLSupElement(), children);
+    public static HTMLSupElement sup(IEnumerable<Node> children) => Build(new HTMLSupElement(), children);
+    public static HTMLTimeElement time(params Node[] children) => Build(new HTMLTimeElement(), children);
+    public static HTMLTimeElement time(IEnumerable<Node> children) => Build(new HTMLTimeElement(), children);
+    public static HTMLDataElement data(params Node[] children) => Build(new HTMLDataElement(), children);
+    public static HTMLDataElement data(IEnumerable<Node> children) => Build(new HTMLDataElement(), children);
+    public static Element bdi(params Node[] children) => Build(new Element("bdi"), children);
+    public static Element bdi(IEnumerable<Node> children) => Build(new Element("bdi"), children);
+    public static Element bdo(params Node[] children) => Build(new Element("bdo"), children);
+    public static Element bdo(IEnumerable<Node> children) => Build(new Element("bdo"), children);
+    public static Element ruby(params Node[] children) => Build(new Element("ruby"), children);
+    public static Element ruby(IEnumerable<Node> children) => Build(new Element("ruby"), children);
+    public static Element rt(params Node[] children) => Build(new Element("rt"), children);
+    public static Element rt(IEnumerable<Node> children) => Build(new Element("rt"), children);
+    public static Element rp(params Node[] children) => Build(new Element("rp"), children);
+    public static Element rp(IEnumerable<Node> children) => Build(new Element("rp"), children);
+    public static HTMLInsElement ins(params Node[] children) => Build(new HTMLInsElement(), children);
+    public static HTMLInsElement ins(IEnumerable<Node> children) => Build(new HTMLInsElement(), children);
+    public static HTMLDelElement del(params Node[] children) => Build(new HTMLDelElement(), children);
+    public static HTMLDelElement del(IEnumerable<Node> children) => Build(new HTMLDelElement(), children);
+    public static Element br(params HtmlAttribute[] attributes) => Build(new Element("br"), attributes);
+    public static Element wbr(params HtmlAttribute[] attributes) => Build(new Element("wbr"), attributes);
+
+    // Media and embedded content
+    public static HTMLImageElement img(params HtmlAttribute[] attributes) => Build(new HTMLImageElement(), attributes);
+    public static Element picture(params Node[] children) => Build(new Element("picture"), children);
+    public static Element picture(IEnumerable<Node> children) => Build(new Element("picture"), children);
+    public static HTMLSourceElement source(params HtmlAttribute[] attributes) => Build(new HTMLSourceElement(), attributes);
+    public static HTMLVideoElement video(params Node[] children) => Build(new HTMLVideoElement(), children);
+    public static HTMLVideoElement video(IEnumerable<Node> children) => Build(new HTMLVideoElement(), children);
+    public static HTMLAudioElement audio(params Node[] children) => Build(new HTMLAudioElement(), children);
+    public static HTMLAudioElement audio(IEnumerable<Node> children) => Build(new HTMLAudioElement(), children);
+    public static HTMLTrackElement track(params HtmlAttribute[] attributes) => Build(new HTMLTrackElement(), attributes);
+    public static HTMLIFrameElement iframe(params Node[] children) => Build(new HTMLIFrameElement(), children);
+    public static HTMLIFrameElement iframe(IEnumerable<Node> children) => Build(new HTMLIFrameElement(), children);
+    public static HTMLEmbedElement embed(params HtmlAttribute[] attributes) => Build(new HTMLEmbedElement(), attributes);
+    public static HTMLObjectElement @object(params Node[] children) => Build(new HTMLObjectElement(), children);
+    public static HTMLObjectElement @object(IEnumerable<Node> children) => Build(new HTMLObjectElement(), children);
+    public static HTMLParamElement param(params HtmlAttribute[] attributes) => Build(new HTMLParamElement(), attributes);
+    public static Element svg(params Node[] children) => Build(new Element("svg"), children);
+    public static Element svg(IEnumerable<Node> children) => Build(new Element("svg"), children);
+    public static Element canvas(params Node[] children) => Build(new Element("canvas"), children);
+    public static Element canvas(IEnumerable<Node> children) => Build(new Element("canvas"), children);
+    public static Element map(params Node[] children) => Build(new Element("map"), children);
+    public static Element map(IEnumerable<Node> children) => Build(new Element("map"), children);
+    public static Element area(params HtmlAttribute[] attributes) => Build(new Element("area"), attributes);
+
+    // Tables
+    public static HTMLTableElement table(params Node[] children) => Build(new HTMLTableElement(), children);
+    public static HTMLTableElement table(IEnumerable<Node> children) => Build(new HTMLTableElement(), children);
+    public static HTMLTableCaptionElement caption(params Node[] children) => Build(new HTMLTableCaptionElement(), children);
+    public static HTMLTableCaptionElement caption(IEnumerable<Node> children) => Build(new HTMLTableCaptionElement(), children);
+    public static HTMLTableColGroupElement colgroup(params Node[] children) => Build(new HTMLTableColGroupElement(), children);
+    public static HTMLTableColGroupElement colgroup(IEnumerable<Node> children) => Build(new HTMLTableColGroupElement(), children);
+    public static HTMLTableColElement col(params HtmlAttribute[] attributes) => Build(new HTMLTableColElement(), attributes);
+    public static HTMLTableSectionElement thead(params Node[] children) => Build(new HTMLTableSectionElement("thead"), children);
+    public static HTMLTableSectionElement thead(IEnumerable<Node> children) => Build(new HTMLTableSectionElement("thead"), children);
+    public static HTMLTableSectionElement tbody(params Node[] children) => Build(new HTMLTableSectionElement("tbody"), children);
+    public static HTMLTableSectionElement tbody(IEnumerable<Node> children) => Build(new HTMLTableSectionElement("tbody"), children);
+    public static HTMLTableSectionElement tfoot(params Node[] children) => Build(new HTMLTableSectionElement("tfoot"), children);
+    public static HTMLTableSectionElement tfoot(IEnumerable<Node> children) => Build(new HTMLTableSectionElement("tfoot"), children);
+    public static HTMLTableRowElement tr(params Node[] children) => Build(new HTMLTableRowElement(), children);
+    public static HTMLTableRowElement tr(IEnumerable<Node> children) => Build(new HTMLTableRowElement(), children);
+    public static HTMLTableCellElement th(params Node[] children) => Build(new HTMLTableCellElement("th"), children);
+    public static HTMLTableCellElement th(IEnumerable<Node> children) => Build(new HTMLTableCellElement("th"), children);
+    public static HTMLTableCellElement td(params Node[] children) => Build(new HTMLTableCellElement("td"), children);
+    public static HTMLTableCellElement td(IEnumerable<Node> children) => Build(new HTMLTableCellElement("td"), children);
+
+    // Forms
+    public static HTMLFormElement form(params Node[] children) => Build(new HTMLFormElement(), children);
+    public static HTMLFormElement form(IEnumerable<Node> children) => Build(new HTMLFormElement(), children);
+    public static HTMLLabelElement label(params Node[] children) => Build(new HTMLLabelElement(), children);
+    public static HTMLLabelElement label(IEnumerable<Node> children) => Build(new HTMLLabelElement(), children);
+    public static HTMLInputElement input(params HtmlAttribute[] attributes) => Build(new HTMLInputElement(), attributes);
+    public static HTMLButtonElement button(params Node[] children) => Build(new HTMLButtonElement(), children);
+    public static HTMLButtonElement button(IEnumerable<Node> children) => Build(new HTMLButtonElement(), children);
+    public static HTMLSelectElement select(params Node[] children) => Build(new HTMLSelectElement(), children);
+    public static HTMLSelectElement select(IEnumerable<Node> children) => Build(new HTMLSelectElement(), children);
+    public static HTMLOptionElement option(params Node[] children) => Build(new HTMLOptionElement(), children);
+    public static HTMLOptionElement option(IEnumerable<Node> children) => Build(new HTMLOptionElement(), children);
+    public static HTMLOptGroupElement optgroup(params Node[] children) => Build(new HTMLOptGroupElement(), children);
+    public static HTMLOptGroupElement optgroup(IEnumerable<Node> children) => Build(new HTMLOptGroupElement(), children);
+    public static Element selectedcontent(params HtmlAttribute[] attributes) => Build(new Element("selectedcontent"), attributes);
+    public static Element datalist(params Node[] children) => Build(new Element("datalist"), children);
+    public static Element datalist(IEnumerable<Node> children) => Build(new Element("datalist"), children);
+    public static HTMLTextAreaElement textarea(params Node[] children) => Build(new HTMLTextAreaElement(), children);
+    public static HTMLTextAreaElement textarea(IEnumerable<Node> children) => Build(new HTMLTextAreaElement(), children);
+    public static Element output(params Node[] children) => Build(new Element("output"), children);
+    public static Element output(IEnumerable<Node> children) => Build(new Element("output"), children);
+    public static HTMLFieldSetElement fieldset(params Node[] children) => Build(new HTMLFieldSetElement(), children);
+    public static HTMLFieldSetElement fieldset(IEnumerable<Node> children) => Build(new HTMLFieldSetElement(), children);
+    public static HTMLLegendElement legend(params Node[] children) => Build(new HTMLLegendElement(), children);
+    public static HTMLLegendElement legend(IEnumerable<Node> children) => Build(new HTMLLegendElement(), children);
+    public static HTMLProgressElement progress(params Node[] children) => Build(new HTMLProgressElement(), children);
+    public static HTMLProgressElement progress(IEnumerable<Node> children) => Build(new HTMLProgressElement(), children);
+    public static HTMLMeterElement meter(params Node[] children) => Build(new HTMLMeterElement(), children);
+    public static HTMLMeterElement meter(IEnumerable<Node> children) => Build(new HTMLMeterElement(), children);
+
+    // Interactive
+    public static HTMLDetailsElement details(params Node[] children) => Build(new HTMLDetailsElement(), children);
+    public static HTMLDetailsElement details(IEnumerable<Node> children) => Build(new HTMLDetailsElement(), children);
+    public static Element summary(params Node[] children) => Build(new Element("summary"), children);
+    public static Element summary(IEnumerable<Node> children) => Build(new Element("summary"), children);
+    public static HTMLDialogElement dialog(params Node[] children) => Build(new HTMLDialogElement(), children);
+    public static HTMLDialogElement dialog(IEnumerable<Node> children) => Build(new HTMLDialogElement(), children);
+}

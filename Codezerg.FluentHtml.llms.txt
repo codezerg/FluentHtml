@@ -1,0 +1,121 @@
+# Codezerg.FluentHtml
+
+> HTML in plain C#. Pages are functions. Add `using static Codezerg.FluentHtml.Html;` and write `div(_class("card"), h2("Title"), p("Text"))`.
+
+## Rules
+
+1. A tag is a function named like the tag: `div(...)`, `h1(...)`, `img(...)`. Every HTML element exists, including `nav`, `section`, `article`, `aside`, `header`, `footer`, `main`, `time`, `details`, `summary`, `dialog`, `figure`, `picture`, `search`, `svg`, `template`, `abbr`, `mark`, `optgroup`. C# keywords take `@`: `@base`, `@object`, `@var`.
+2. A string is text and is HTML-encoded: `p("Fish & chips")` renders `<p>Fish &amp; chips</p>`. `text(s)` does the same explicitly.
+   Children are nodes or strings, not numbers or dates: format them yourself, `td(order.Total.ToString("0.00"))`, `td($"{count} items")`.
+3. An attribute is its HTML name with `_` in front, passed anywhere in the children list: `a(_href("/"), "Home")`.
+   - Classes add up: `_class("btn"), _class("active", isCurrent)` gives `class="btn active"` only when `isCurrent`.
+   - A null value leaves any attribute out: `_value(null)`, `_style(null)`, `_aria("label", null)` render nothing. An empty string is kept: `_value("")` renders `value=""`.
+   - Boolean attributes render bare and take an optional condition; `false` leaves them out: `_required()`, `_checked(isOn)`, `_open(i == 0)`.
+   - Numbers: `_colspan(2)`, `_minlength(8)`, `_width(100)`.
+   - Data and ARIA: `_data("user-id", "42")` gives `data-user-id="42"`, `_aria("label", "Close")` gives `aria-label="Close"`.
+   - Any other attribute: `_attr("x-data", "{ open: false }")`, or `_attr("hx-preserve")` for a bare one.
+4. Lists: a LINQ sequence alone is a children list: `ul(items.Select(i => li(i.Name)))`.
+   Next to other children, use `each`: `ul(li("All"), each(items, i => li(i.Name)))`, or `each(items, (item, index) => ...)`.
+   `each` returns a `Group`, which is a `Node`.
+5. Conditions: null children are skipped, and `when(...)`, `each(...)` and `group(...)` results go straight into a children list next to anything else:
+   - `when(cond, node)`: the node, or null. Also takes a string: `when(cond, "text")`.
+   - `when(cond, () => node)`: builds the node only when true. Use it when building would fail otherwise: `when(user != null, () => p(user.Name))`.
+   - `cond ? a : b` and `cond ? a : null`.
+   - `@if(cond, () => a, () => b)` builds only the chosen side.
+
+## Attributes available with `_`
+
+Each takes a string unless noted: `_datetime("2026-12-01")`, `_hx_swap_oob("true")`. Numbers work where shown in the rules (`_colspan(2)`).
+
+Global: `_id _class _style _title _lang _dir _role _tabindex _hidden _inert _autofocus _accesskey _translate _contenteditable _draggable _spellcheck _popover _popovertarget _slot _nonce`
+Links and media: `_href _target _rel _download _src _srcset _sizes _alt _width _height _loading _decoding _poster _preload _controls _autoplay _loop _muted _playsinline _media _integrity _crossorigin _as _allow _sandbox _srcdoc`
+Forms: `_action _method _enctype _novalidate _accept _name _value _type _placeholder _for _form _required _disabled _readonly _checked _selected _multiple _min _max _step _pattern _minlength _maxlength _size _rows _cols _wrap _autocomplete _list _label`
+Tables and lists: `_colspan _rowspan _headers _scope _span _start _reversed`
+Other: `_datetime _cite _open _async _defer _charset _content _httpequiv _data(name, value) _aria(name, value) _attr(name, value)`
+Inline events: `_onclick _onchange _oninput _onsubmit _onkeydown _onkeyup _onfocus _onblur _onload`
+Boolean ones (bare, optional condition): `_hidden _inert _autofocus _novalidate _required _disabled _readonly _checked _selected _multiple _controls _autoplay _loop _muted _playsinline _open _async _defer _reversed`. Any other bare attribute: `_attr("pill")`.
+
+## Changing an element you already have
+
+Every element also has chained methods. They change the element in place and return that same element, so calls chain, and you can add to an element a component gave you:
+
+```csharp
+Card(product).@class("featured").data("id", "7")              // add a class and data-id="7"
+Card(product).attr("aria-current", "page").attr("inert")       // any attribute, or a bare one
+Card(product).content(p("New"), _title("Hot"))                 // more children, and _attributes too
+```
+
+- On every element: `.id(v)`, `.@class(v)`, `.@class(v, cond)`, `.style(v)`, `.title(v)`, `.lang(v)`, `.hidden()`, `.data(name, v)`, `.aria(name, v)`, `.role(v)`, `.attr(name, v)`, `.attr(name)`, `.attr(name, cond)`, `.content(...)`, `.text(s)`, and every htmx attribute (`.hx_get(url)`, `.hx_target(sel)`...).
+- Tag-specific ones such as `.href(...)`, `.src(...)`, `.type(...)`, `.required()` exist only on that tag's own type (what `a(...)`, `img(...)` or `input(...)` returns). On a plain `Element`, use `.attr("href", url)`.
+- A null value removes the attribute: `.href(null)`.
+
+## Void elements
+
+`img`, `input`, `meta`, `link`, `br`, `hr`, `source`, `track`, `col`, `area`, `embed`, `wbr`, `@base` take only attributes: `img(_src("a.png"), _alt("A"))` renders `<img src="a.png" alt="A">`.
+`textarea(_name("bio"), "value")` takes its value as content.
+
+## Helpers
+
+- `raw(html)`: unencoded HTML you trust, such as an SVG icon: `button(raw(svgMarkup))`.
+- `group(...)`: siblings with no wrapper. Return it when a method produces several elements: `group(input(...), div(...))`.
+  Inside an element its attributes apply to that element, so a component can return `group(_class("btn"), _type("button"))`.
+- `comment("generated")` renders `<!-- generated -->`. `tag("custom-element", ...)` makes any element. `htmx("2.0.4")` is the htmx script tag.
+- `.content(...)` adds children after creation; `.text(s)` adds text.
+
+## Components and layouts
+
+Components are static methods. Return `Element` for one element, so the caller can chain more attributes: `ProductCard(p).@class("featured")`. Return `Node` for anything else (a group, or different elements on different paths).
+
+A layout takes the content as `params Node[]`. `html(...)` writes `<!DOCTYPE html>` before itself, so never add a doctype yourself:
+
+```csharp
+static Node Layout(string pageTitle, params Node[] content) =>
+    html(_lang("en"),
+        head(
+            meta(_charset("utf-8")),
+            Html.title(pageTitle),
+            link(_rel("stylesheet"), _href("/app.css"))),
+        body(main(content)));
+```
+
+A method parameter named like a tag hides that tag: with a parameter `title`, `title(...)` means the string. Write `Html.title(...)`. The same goes for `label`, `data`, `form`, `style`, `time`, `small`, `code`. Attributes never clash because they start with `_`.
+
+## Scripts and styles
+
+Text inside `script(...)` and `style(...)` is written as-is, not encoded, so JavaScript and CSS work: `script("if (a < b) go();")`. Never put user input there.
+
+## htmx
+
+Every htmx attribute, as `_hx_name(...)` up front or `.hx_name(...)` chained, with dashes as underscores: `_hx_get`, `_hx_post`, `_hx_put`, `_hx_patch`, `_hx_delete`, `_hx_target`, `_hx_swap`, `_hx_trigger`, `_hx_select`, `_hx_select_oob`, `_hx_swap_oob`, `_hx_include`, `_hx_vals`, `_hx_headers`, `_hx_params`, `_hx_confirm`, `_hx_prompt`, `_hx_indicator`, `_hx_disabled_elt`, `_hx_sync`, `_hx_push_url`, `_hx_replace_url`, `_hx_boost`, `_hx_validate`, `_hx_history`, `_hx_encoding`, `_hx_ext`, `_hx_disinherit`, `_hx_request`, `_hx_preserve`, `_hx_disable`, `_hx_history_elt`, `_hx_on(event, script)`.
+Values are strings as in the htmx docs: `_hx_trigger("keyup changed delay:300ms")`, `_hx_swap("outerHTML swap:200ms")`. `HxSwap` and `HxTrigger` enums cover the plain cases: `_hx_swap(HxSwap.outerHTML)`.
+`_hx_on("click", js)` gives `hx-on:click`; `_hx_on("::after-request", js)` gives `hx-on::after-request`.
+
+## Rendering
+
+`node.Render()` returns the HTML string: compact, exactly as written, no added whitespace (same as `ToString()`). An `html(...)` element starts with `<!DOCTYPE html>` and a line break.
+Also `node.Render(TextWriter)`, `await node.RenderAsync(TextWriter)`, and `node.RenderIndented()` (with line breaks, for reading in a console or test).
+
+## ASP.NET Core (Codezerg.FluentHtml.AspNetCore)
+
+Endpoints in a group with `RendersHtml()` return elements and nodes directly, as `text/html`. Anything else, such as `Results.Redirect(...)`, passes through. Handlers can take `HttpRequest` and `HttpResponse` parameters. It works the same with Native AOT and in one-file apps (`dotnet run app.cs`), with nothing to set up.
+
+```csharp
+var pages = app.MapGroup("").RendersHtml();
+
+pages.MapGet("/", (HttpRequest request) =>
+    request.IsHtmx() ? ItemList(items) : Layout("Items", ItemList(items)));
+
+pages.MapPost("/items", async (HttpRequest request, HttpResponse response) =>
+{
+    var form = await request.ReadFormAsync();
+    items.Add(form["name"].ToString());
+    response.HxTrigger("item-added");   // sets the HX-Trigger header
+    return ItemList(items);
+});
+```
+
+- `x.ToResult()` or `x.ToResult(404)` works on any node, elements and groups included: an `IResult` with `text/html`, for a status code or for endpoints outside a `RendersHtml()` group.
+- Other results pass through a `RendersHtml()` group unchanged: `Results.Redirect("/")`, `Results.Ok()` (status 200, empty body), `Results.NotFound()`.
+- A lambda's `?:`, or its several `return` statements, must share one type. `Layout(...)` (a `Node`) and `ItemList(...)` (an `Element`) do. An element and an `IResult` don't, and won't compile; make every branch an `IResult`: `form.ToResult()` next to `Results.Redirect("/")`.
+- Extension methods on `HttpRequest`: `IsHtmx()`, `IsBoosted()`, `IsHistoryRestore()` (bool); `HtmxTarget()`, `HtmxTrigger()`, `HtmxTriggerName()`, `HtmxCurrentUrl()`, `HtmxPrompt()` (string, or null when the header is absent).
+- Extension methods on `HttpResponse`, chainable (`response.HxRetarget("#errors").HxReswap("innerHTML")`): `HxRedirect(url)`, `HxLocation(url)`, `HxRefresh()`, `HxPushUrl(url)`, `HxReplaceUrl(url)`, `HxRetarget(selector)`, `HxReswap(swap)`, `HxReselect(selector)`, `HxTrigger(events)`, `HxTriggerAfterSwap(events)`, `HxTriggerAfterSettle(events)`.

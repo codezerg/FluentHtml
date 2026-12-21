@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>Codezerg.FluentHtml</PackageId>
+    <Description>HTML in plain C#. Pages are just functions you can refactor: no templates, no build step. Every htmx attribute included. Runs on .NET and .NET Framework.</Description>
+    <PackageTags>html;htmx;html-builder;view-engine;server-side-rendering;hypermedia;components;razor-alternative;dsl</PackageTags>
+  </PropertyGroup>
+
+</Project>

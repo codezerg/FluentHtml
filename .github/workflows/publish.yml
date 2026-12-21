@@ -1,0 +1,48 @@
+name: Publish
+
+# Publishing a GitHub release named v<version> pushes both packages to nuget.org.
+# nuget.org trusts this workflow through Trusted Publishing, so no API key is stored.
+# The secret NUGET_USER holds the nuget.org username (profile name, not the email).
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check the tag, version, README and examples agree
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Directory.Build.props)
+          tag="${{ github.event.release.tag_name }}"
+          [ "$tag" = "v$version" ] || { echo "::error::Release tag $tag doesn't match version $version in src/Directory.Build.props"; exit 1; }
+          for f in README.md examples/*.cs; do
+            grep -q "Codezerg.FluentHtml.AspNetCore@$version" "$f" || { echo "::error::$f doesn't show #:package Codezerg.FluentHtml.AspNetCore@$version"; exit 1; }
+          done
+
+      - name: Test
+        run: dotnet test -c Release
+
+      - name: Pack
+        run: |
+          dotnet pack src/Codezerg.FluentHtml -c Release -o artifacts
+          dotnet pack src/Codezerg.FluentHtml.AspNetCore -c Release -o artifacts
+
+      - name: Log in to nuget.org
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      # The symbol packages (.snupkg) next to each .nupkg are pushed with it.
+      - name: Push
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
