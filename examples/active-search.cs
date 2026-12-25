@@ -1,5 +1,5 @@
 #:sdk Microsoft.NET.Sdk.Web
-#:package Codezerg.FluentHtml.AspNetCore@1.0.0
+#:package Codezerg.FluentHtml.AspNetCore@1.0.1
 using Codezerg.FluentHtml;
 using static Codezerg.FluentHtml.Html;
 

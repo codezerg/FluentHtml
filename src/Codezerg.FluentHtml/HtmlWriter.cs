@@ -107,11 +107,27 @@ public sealed class HtmlWriter
             _out.Write(html);
     }
 
-    /// <summary>Writes <c>&lt;!-- text --&gt;</c>.</summary>
+    /// <summary>Writes <c>&lt;!-- text --&gt;</c>. Nothing in the text can end the comment.</summary>
     public void WriteComment(string text)
     {
         _out.Write("<!-- ");
-        _out.Write((text ?? string.Empty).Replace("--", "- -"));
+
+        // "--" could end the comment, so each dash after a dash gets a space in front. "<" is encoded because browsers
+        // see no comment inside a <noscript>, only text up to "</noscript>".
+        char previous = ' ';
+        foreach (char c in text ?? string.Empty)
+        {
+            if (c == '-' && previous == '-')
+                _out.Write(' ');
+
+            if (c == '<')
+                _out.Write("&lt;");
+            else
+                _out.Write(c);
+
+            previous = c;
+        }
+
         _out.Write(" -->");
     }
 

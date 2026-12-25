@@ -21,9 +21,16 @@ public class TextTests
     public void Raw_html_is_not_encoded() =>
         Assert.Equal("<div><svg></svg></div>", div(raw("<svg></svg>")).Render());
 
-    [Fact]
-    public void Comment_cannot_be_broken_out_of() =>
-        Assert.Equal("<!-- a - -> b -->", comment("a --> b").Render());
+    [Theory]
+    [InlineData("cached 5 min", "<!-- cached 5 min -->")]
+    [InlineData("a --> b", "<!-- a - -> b -->")]
+    [InlineData("a ---> <script>alert(1)</script>", "<!-- a - - -> &lt;script>alert(1)&lt;/script> -->")]
+    [InlineData("a --!> b", "<!-- a - -!> b -->")]
+    [InlineData("</noscript><img src=x onerror=alert(1)>", "<!-- &lt;/noscript>&lt;img src=x onerror=alert(1)> -->")]
+    [InlineData("a-", "<!-- a- -->")]
+    [InlineData(null, "<!--  -->")]
+    public void Comment_cannot_be_broken_out_of(string text, string expected) =>
+        Assert.Equal(expected, comment(text).Render());
 
     [Fact]
     public void Script_content_is_not_encoded() =>

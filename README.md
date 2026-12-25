@@ -12,7 +12,7 @@ A whole web app, in one file:
 
 ```csharp
 #:sdk Microsoft.NET.Sdk.Web
-#:package Codezerg.FluentHtml.AspNetCore@1.0.0
+#:package Codezerg.FluentHtml.AspNetCore@1.0.1
 using Codezerg.FluentHtml;
 using static Codezerg.FluentHtml.Html;
 
@@ -101,7 +101,7 @@ For a web app:
 dotnet add package Codezerg.FluentHtml.AspNetCore
 ```
 
-It brings the core package with it. In a one-file app, the same package is one line: `#:package Codezerg.FluentHtml.AspNetCore@1.0.0`.
+It brings the core package with it. In a one-file app, the same package is one line: `#:package Codezerg.FluentHtml.AspNetCore@1.0.1`.
 
 To build HTML anywhere else, such as emails, reports or static sites, use the core package on its own:
 
